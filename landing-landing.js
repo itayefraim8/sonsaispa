@@ -36,7 +36,7 @@ const LOCAL_STRINGS = {
   he: {
     // hero
 'landing.hero.title': 'מסאז׳ תאילנדי בבטומי, בלב העיר',
-'landing.hero.subtitle': 'בואו לבד או בזוג לטיפול אצל מעסות תאילנדיות בספא SONSAI. פתוח בכל יום מ־12:00 עד חצות.',
+'landing.hero.subtitle': 'בספא SONSAI מטפלות תאילנדיות מקצועיות מעניקות עיסויים בהתאמה אישית ליחידים ולזוגות\nפתוח בכל יום מ־12:00 עד חצות',
 
     // treatments
     'landing.treatments.title': 'טיפולים ומחירים בספא SONSAI',
