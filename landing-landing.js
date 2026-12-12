@@ -9,7 +9,7 @@ const SUPPORTED_LANGS = new Set(['he', 'en', 'ru', 'ka']);
 function getLang() { return document.documentElement.lang; }
 
 function applyLang(lang) {
-  if(lang==='zh') return; // Chinese pages are rendered in HTML.
+  if(lang==='zh'||lang==='th') return; // Static translations are rendered in HTML.
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'he' || lang === 'ar') ? 'rtl' : 'ltr';
 
@@ -750,6 +750,10 @@ const TREATMENT_PRICES = {
 // ===== כפתורי טיפולים → ווטסאפ =====
 SUPPORTED_LANGS.add('tr');
 SUPPORTED_LANGS.add('zh');
+SUPPORTED_LANGS.add('th');
+WA_TEMPLATES_TREATMENT.th='สวัสดี ต้องการจองบริการที่ SONSAI\nบริการ: {TREATMENT}\nระยะเวลา: {DURATION}\nราคา: {PRICE}\nรบกวนแจ้งวันและเวลาที่ว่างด้วย ขอบคุณมาก';
+DURATION_I18N.th={unit:'นาที',fmt:m=>m+' นาที'};
+for(const [key,name] of Object.entries({"body-Thai Oil Massage": "นวดไทยน้ำมัน", "body-thai": "นวดแผนไทย", "body-thai-relax-oil": "นวดน้ำมันเพื่อผ่อนคลาย", "body-thai-hot-oil": "นวดไทยน้ำมันอุ่น", "body-aroma-oil-therapeutic": "นวดน้ำมันอโรม่า", "foot-massage": "นวดเท้าแบบไทย", "body-sports": "นวดสำหรับนักกีฬา", "body-deep-tissue-cream": "นวดไทยเนื้อเยื่อชั้นลึก", "body-hot-stone": "นวดหินร้อน"})) TREATMENTS_META[key].name.th=name;
 WA_TEMPLATES_TREATMENT.zh='您好，我想预约 SONSAI 的{TREATMENT}，时长 {DURATION}，价格 {PRICE}。请问有哪些日期和时间可选？';
 DURATION_I18N.zh={unit:'分钟',fmt:m=>m+' 分钟'};
 for(const [key,name] of Object.entries({"body-Thai Oil Massage": "泰式油压按摩", "body-thai": "传统泰式按摩", "body-thai-relax-oil": "泰式舒缓油压按摩", "body-thai-hot-oil": "泰式温油按摩", "body-aroma-oil-therapeutic": "芳香精油按摩", "foot-massage": "泰式足部按摩", "body-sports": "运动按摩", "body-deep-tissue-cream": "泰式深层组织按摩", "body-hot-stone": "热石按摩"})) TREATMENTS_META[key].name.zh=name;
