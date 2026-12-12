@@ -83,3 +83,51 @@ body.landing-page :is(a.details,.indexlinks a,.way:not(.spa-links) a,.feature h2
   transform:rotate(45deg);margin-inline-start:.6em;vertical-align:.12em
 }
 html[dir=rtl] .product-card__content a.details:after{transform:rotate(-135deg)}
+
+/* Four photographs and guide navigation */
+.shots a:first-child{grid-column:auto;grid-row:auto}
+.way.menu-link{margin:26px auto 12px}
+body.landing-page .way.menu-link a:any-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:16px;
+  padding:13px 30px;border:1px solid #f2d598;border-radius:40px;
+  background:linear-gradient(115deg,#c9a15e,#f7dfac 45%,#d6ad68);
+  color:#251809;font-weight:700;font-size:17px;line-height:1.4;
+  box-shadow:0 5px 20px #0008,inset 0 1px 0 #fff6;text-shadow:none;
+}
+.way.menu-link a:hover{filter:brightness(1.07)}
+.way.menu-link a:after,.indexlinks a:after{
+  content:"";width:7px;height:7px;border-top:1.5px solid;border-right:1.5px solid;
+  transform:rotate(45deg);flex:none
+}
+[dir=rtl] :is(.way.menu-link,.indexlinks) a:after{transform:rotate(-135deg)}
+#gallery{margin-bottom:16px;padding-bottom:12px}
+#gallery+.feature{
+  margin-top:18px;border:1px solid #b88f505e;border-radius:24px;
+  background:radial-gradient(ellipse at top,#302417aa,transparent 72%),#100e0bf5;
+  padding:clamp(16px,3vw,36px)
+}
+#gallery+.feature h2{margin:0 0 24px}
+#gallery+.feature h2:before{
+  content:"";display:block;width:10px;height:10px;margin:0 auto 15px;
+  border:1px solid #d7af6c;transform:rotate(45deg);background:#e5bc701c
+}
+body nav.indexlinks{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
+  gap:12px;max-width:900px;margin:12px auto;line-height:1.45
+}
+.indexlinks a{
+  display:flex;align-items:center;gap:14px;text-align:start;color:#f1dfbd;
+  font-size:17px;padding:18px 16px;min-height:74px;box-sizing:border-box;
+  border:1px solid #c99f6047;border-radius:14px;
+  background:linear-gradient(120deg,#251f17,#14120f);transition:border-color .2s
+}
+.indexlinks a span{overflow-wrap:anywhere}
+.indexlinks a svg{color:#eac17c;flex:none}
+.indexlinks a:after{margin-inline-start:auto;color:#ca9f5b}
+.indexlinks a:is(:hover,:focus-visible){border-color:#d3ab6a;background:#2f2417}
+@media(max-width:760px){
+  body nav.indexlinks{grid-template-columns:1fr;gap:9px}
+  .indexlinks a{min-height:58px;padding:13px;gap:12px;font-size:16px}
+  .indexlinks a svg{width:23px;height:23px}
+  #gallery+.feature{padding:20px 11px}
+}
