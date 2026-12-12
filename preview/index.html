@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>SONSAI · תצוגה חיה</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#110f0e;color:#fff6e5;font:16px/1.5 Arial,sans-serif}
+header,nav,.tools,.stats{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:14px 4vw;border-bottom:1px solid #483a27;background:#181512}
+h1{font:24px Georgia,serif;letter-spacing:4px;color:#ecc985;margin:0}
+a,button,select{font:inherit;color:inherit;cursor:pointer;border-radius:10px;background:#211e1a;border:1px solid #5c503d;padding:8px 16px;text-decoration:none}
+button:hover,a:hover,select:hover{border-color:#deb778}
+button[aria-pressed=true],.gold{background:linear-gradient(135deg,#f6dfae,#daae62);color:#251c0f;font-weight:bold}
+.stats{color:#f4d595}.stats button{padding:2px 10px;font-size:20px}
+nav{max-width:1500px;margin:0 auto;padding:16px 4vw}
+.tools{gap:6px}
+main{display:grid;place-items:start center;padding:8px 12px 24px;background:radial-gradient(ellipse at top,#302921,transparent 66%);min-height:72vh}
+#frame{direction:ltr;overflow:hidden;box-shadow:0 0 0 2px #9e8458,0 0 0 7px #272422,0 20px 45px #000b;border-radius:12px;background:#080706}
+#frame.phone{border-radius:32px}
+iframe{border:0;transform-origin:top left;display:block}
+#card{width:min(100%,510px);padding:14px;border:1px solid #5c503d;background:#1c1916;border-radius:20px}
+#card img{width:100%;border-radius:12px;display:block}
+h2{font-size:21px;margin:14px 0 6px}
+p{color:#d0c8be;margin:6px 0 14px}
+small{color:#bcb19e;display:block;margin:12px 0}
+footer{text-align:center;padding:10px 14px;color:#c0b397;font-size:14px}
+@media(max-width:680px){header,nav{justify-content:center;gap:10px;padding:12px 8px}button,select,a{font-size:14px;padding:7px 12px}h1{font-size:19px}.stats{font-size:14px}}
+</style>
+</head>
+<body>
+<header><h1>SONSAI</h1><a id="open" target="_blank" rel="noopener noreferrer" href="/">פתיחה באתר ↗</a></header>
+<nav><div class="tools"><button data-view="desktop">מחשב</button><button data-view="phone">טלפון</button><button data-view="share">שיתוף קישור</button></div>
+<div class="tools"><select id="language" aria-label="שפה"><option value="/">עברית</option><option value="/en/">English</option><option value="/ru/">Русский</option><option value="/ka/">ქართული</option><option value="/tr/">Türkçe</option><option value="/zh/">简体中文</option><option value="/th/">ไทย</option></select>
+<select id="page" aria-label="עמוד"><option value="">דף הבית</option><option value="#treatments">טיפולים</option><option value="gallery/">גלריה</option><option value="guide/">מדריך</option></select></div></nav>
+<main><div id="frame"><iframe title="האתר החי של SONSAI"></iframe></div>
+<section id="card" hidden><img alt="SONSAI" id="cover"><div dir="auto"><h2></h2><p></p></div><small dir="ltr" id="url"></small>
+<div class="tools"><button class="gold" id="copy">העתקת קישור לאתר</button><a target="_blank" rel="noreferrer" id="wa">שיתוף ב־WhatsApp</a></div>
+<small>הדמיית כרטיס השיתוף. התמונה והנוסח בפועל תלויים באפליקציה ובמטמון שלה.</small></section></main>
+<footer><span id="size"></span></footer>
+<script>
+const $=s=>document.querySelector(s), frame=$('#frame'),site=$('iframe'),card=$('#card'),lang=$('#language'),page=$('#page')
+const [mode,token]=location.hash.slice(1).split('/')
+let view=['desktop','phone','share'].includes(mode)?mode:(innerWidth<720?'phone':'desktop')
+function layout(){
+ const phone=view==='phone',share=view==='share'
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)))
+ frame.hidden=share;card.hidden=!share
+ if(share){$('#size').textContent='';return}
+ frame.classList.toggle('phone',phone)
+ const w=phone?390:1366,avail=Math.max(400,innerHeight-$('main').offsetTop-72)
+ const scale=Math.min(1,(innerWidth-36)/w,phone?Math.max(.73,avail/844):1)
+ const h=phone?844:Math.max(768,Math.round(avail/scale))
+ site.width=w;site.height=h;site.style.transform='scale('+scale+')'
+ frame.style.width=w*scale+'px';frame.style.height=h*scale+'px'
+ $('#size').textContent=(phone?'הדמיית טלפון':'תצוגת מחשב')+' · '+w+' × '+h
+}
+function showInfo(){
+ const d=site.contentDocument
+ if(!d?.querySelector('meta[property="og:title"]'))return
+ const field=k=>d.querySelector('meta[property="og:'+k+'"]')?.content||''
+ const url=site.contentWindow.location.href
+ $('#open').href=url;$('#url').textContent=url;$('#wa').href='https://wa.me/?text='+encodeURIComponent(url)
+ $('#cover').src=field('image');$('h2').textContent=field('title');$('#card p').textContent=field('description')
+ const path=site.contentWindow.location.pathname
+ lang.value=path.match(/^\/(en|zh|ka|th|ru|tr)\//)?.[0]||'/'
+ const sub=path.slice(lang.value.length)
+ if(['','gallery/','guide/'].includes(sub))page.value=sub|| (url.endsWith('#treatments')?'#treatments':'')
+}
+function navigate(){site.src=lang.value+page.value}
+lang.onchange=page.onchange=navigate
+site.onload=()=>{showInfo();site.contentWindow.addEventListener('hashchange',showInfo)}
+for(const b of document.querySelectorAll('[data-view]')) b.onclick=()=>{view=b.dataset.view;history.replaceState(null,'','#'+view+(token?'/'+token:''));layout();showInfo()}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#open').href);$('#copy').textContent='הקישור הועתק';setTimeout(()=>$('#copy').textContent='העתקת קישור לאתר',2000)}catch{prompt('העתקת הקישור',$('#open').href)}}
+window.addEventListener('resize',layout);layout();navigate()
+</script></body></html>
