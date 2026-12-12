@@ -6,19 +6,7 @@ const WHATSAPP_BASE = `https://wa.me/${WHATSAPP_NUMBER}`;
 const SUPPORTED_LANGS = new Set(['he', 'en', 'ru', 'ka']);
 
 // ===== עזרי שפה =====
-function getLang() {
-  const stored = localStorage.getItem('site_lang');
-  if (stored && SUPPORTED_LANGS.has(stored.slice(0, 2))) return stored.slice(0, 2);
-
-  // ✅ ברירת מחדל: עברית
-  return 'he';
-}
-
-function setLang(lang) {
-  if (!SUPPORTED_LANGS.has(lang)) lang = 'he';
-  localStorage.setItem('site_lang', lang);
-  applyLang(lang);
-}
+function getLang() { return document.documentElement.lang; }
 
 function applyLang(lang) {
   document.documentElement.lang = lang;
@@ -746,15 +734,6 @@ function applyDurationLabels(lang) {
 }
 
 // ===== חיבור כפתורי שפה (דגלים) =====
-function setupLangButtons() {
-  document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const lang = btn.getAttribute('data-lang');
-      setLang(lang);
-    });
-  });
-}
-
 const TREATMENT_PRICES = {
   'body-Thai Oil Massage': { 30: 60, 60: 100 },
   'body-thai': { 30: 60, 60: 100 },
@@ -768,6 +747,46 @@ const TREATMENT_PRICES = {
 };
 
 // ===== כפתורי טיפולים → ווטסאפ =====
+SUPPORTED_LANGS.add('tr');
+LOCAL_STRINGS.tr = {
+  'landing.hero.title':'Batum’un merkezinde geleneksel Tay masajı',
+  'landing.hero.subtitle':'Masajınızı ve sürenizi seçin. WhatsApp üzerinden veya telefonla randevu alın.',
+  'landing.treatments.title':'Masajınızı seçin',
+  'landing.treatments.subtitle':'30 ve 60 dakikalık seansların fiyatlarını karşılaştırın.',
+  'landing.treatment.book':'Randevu al',
+  'footer.hours.title':'Çalışma saatleri',
+  'footer.location.title':'Adres ve konum',
+  'footer.location.address1':'Parnavaz Mepe 7',
+  'footer.location.address2':'Batum, Gürcistan',
+  'footer.location.navigate':'Yol tarifi al',
+  'footer.location.whatsapp':'WhatsApp ile randevu al',
+  'footer.bottom.copy':'© SONSAI · Tüm hakları saklıdır.'
+};
+['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'].forEach((day,i)=>{
+  LOCAL_STRINGS.tr['footer.hours.'+['sun','mon','tue','wed','thu','fri','sat'][i]]=day+' 12:00–00:00';
+});
+WA_TEMPLATES_TREATMENT.tr='Merhaba, SONSAI’da randevu almak istiyorum.\nMasaj: {TREATMENT}\nSüre: {DURATION}\nFiyat: {PRICE}\nUygun saatlerinizi paylaşabilir misiniz?';
+DURATION_I18N.tr={unit:'dk',fmt:m=>m+' dk'};
+const turkishTreatments = {
+  'body-Thai Oil Massage':['Yağlı Tay masajı','Masaj yağıyla yapılan uzun ve akıcı hareketler tüm vücudu rahatlatır. Basınç tercihinize göre ayarlanır.'],
+  'body-thai':['Geleneksel Tay masajı','Yağ kullanılmadan yapılan bu masajda ritmik baskılar ve destekli esneme hareketleri bir arada uygulanır.'],
+  'body-thai-relax-oil':['Rahatlatıcı Tay masajı','Yavaş hareketler ve hafif baskıyla yapılan bu yağlı masaj, sakin bir seans isteyenler için idealdir.'],
+  'body-thai-hot-oil':['Sıcak yağlı Tay masajı','Ilık yağ ve akıcı masaj hareketleriyle günün yorgunluğunu üzerinizden atın.'],
+  'body-aroma-oil-therapeutic':['Aromaterapi masajı','Uçucu yağların kokusu ve nazik masaj hareketleri eşliğinde dinlenin.'],
+  'foot-massage':['Tay ayak masajı','Batum’da uzun bir yürüyüşten sonra ayak tabanına ve ayaklara odaklanan bir masajla dinlenin.'],
+  'body-sports':['Spor masajı','Aktif bir günün ardından en çok yorulan kas gruplarına odaklanılır. Basınç ihtiyacınıza göre ayarlanır.'],
+  'body-deep-tissue-cream':['Derin doku Tay masajı','Daha güçlü baskıyı tercih edenler için kas gerginliğinin yoğun olduğu bölgelere odaklanan bir masaj.'],
+  'body-hot-stone':['Sıcak taş masajı','Isıtılmış pürüzsüz taşların sıcaklığı, elle uygulanan yavaş masaj hareketleriyle birleşir.']
+};
+for (const [key,[name,desc]] of Object.entries(turkishTreatments)){
+  const item=TREATMENTS_META[key];
+  item.name.tr=name;
+  item.desc.tr=desc;
+  item.price.tr=[30,60].map(m=>m+' dk – '+TREATMENT_PRICES[key][m]+'₾').join(' · ');
+}
+TREATMENTS_META['foot-massage'].name.ru='Тайский массаж стоп';
+TREATMENTS_META['foot-massage'].name.ka='ტაილანდური ტერფის მასაჟი';
+
 function setupTreatmentButtons() {
   const buttons = document.querySelectorAll('[data-book-btn]');
   if (!buttons.length) return;
@@ -803,7 +822,8 @@ function setupTreatmentButtons() {
         .replace('{PRICE}', priceText);
 
       const url = `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank');
+      (window.dataLayer ||= []).push({event:'whatsapp_click',language:lang,treatment:key,duration_minutes:selectedMinutes,price_gel:selectedPrice});
+      window.open(url, '_blank', 'noopener');
     });
   });
 }
@@ -994,9 +1014,15 @@ function setupScrollReveal() {
 document.addEventListener('DOMContentLoaded', () => {
   const lang = getLang();
   applyLang(lang);
-  setupLangButtons();
+
   setupTreatmentButtons();
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
+    link.addEventListener('click', () => (window.dataLayer ||= []).push({
+      event:'whatsapp_click',language:lang,placement:link.classList.contains('wa-float')?'floating':'footer'
+    }));
+  });
   setupVideoSlider();
   setupFlagshipSlider();
   setupScrollReveal(); // 🔥 זה מה שחסר
 });
+
