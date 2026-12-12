@@ -23,11 +23,14 @@ if(rail){
  setInterval(()=>{if(auto&&!document.hidden&&!rail.matches(':hover,:focus-within'))slide(1)},7500)
  toggle.onclick=()=>{auto=!auto;slide(0);toggle.blur()}
  rail.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{auto=false;slide(+b.dataset.step)})
+}
+if(document.querySelector('#photo')){
  const dialog=document.querySelector('#photo'),pictures=[...document.querySelectorAll('.shots a')]
  let index=0,x
  function show(n){
    index=(n+pictures.length)%pictures.length
    const link=pictures[index]
+   dialog.querySelector('img').referrerPolicy='no-referrer'
    dialog.querySelector('img').src=link.href
    dialog.querySelector('span').textContent=link.firstChild.alt
  }

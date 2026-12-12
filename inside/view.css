@@ -101,13 +101,13 @@ body.landing-page .way.menu-link a:any-link{
 }
 [dir=rtl] :is(.way.menu-link,.indexlinks) a:after{transform:rotate(-135deg)}
 #gallery{margin-bottom:16px;padding-bottom:12px}
-#gallery+.feature{
+.feature.journal{
   margin-top:18px;border:1px solid #b88f505e;border-radius:24px;
   background:radial-gradient(ellipse at top,#302417aa,transparent 72%),#100e0bf5;
   padding:clamp(16px,3vw,36px)
 }
-#gallery+.feature h2{margin:0 0 24px}
-#gallery+.feature h2:before{
+.feature.journal h2{margin:0 0 24px}
+.feature.journal h2:before{
   content:"";display:block;width:10px;height:10px;margin:0 auto 15px;
   border:1px solid #d7af6c;transform:rotate(45deg);background:#e5bc701c
 }
@@ -129,5 +129,38 @@ body nav.indexlinks{
   body nav.indexlinks{grid-template-columns:1fr;gap:9px}
   .indexlinks a{min-height:58px;padding:13px;gap:12px;font-size:16px}
   .indexlinks a svg{width:23px;height:23px}
-  #gallery+.feature{padding:20px 11px}
+  .feature.journal{padding:20px 11px}
+}
+
+.way.spa-links.pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}
+#reviews .way{gap:12px;margin-top:22px}
+body.landing-page #reviews .way a:any-link,.gallery-link a{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;box-sizing:border-box;padding:10px 22px;
+  border:1px solid #b28c51;border-radius:30px;text-decoration:none;
+  color:#f3d497;font-size:16px;font-weight:600;background:#1b1711;
+  transition:filter .2s,background-color .2s
+}
+body.landing-page #reviews .way a:last-child{
+  color:#241809;background:linear-gradient(115deg,#d3ad6d,#f7dfac,#d2a665);
+  text-shadow:none;border-color:#f1d69d
+}
+#reviews .way a:first-child:before{content:"★";font-size:17px}
+#reviews .way a:last-child:before{
+  content:"";width:16px;height:16px;background:currentColor;
+  clip-path:polygon(0 100%,7% 71%,66% 12%,88% 34%,29% 93%,0 100%,0 0,71% 8%,79% 0,100% 21%,92% 29%,71% 8%,0 0)
+}
+#reviews .way a:hover,.gallery-link a:hover{filter:brightness(1.13)}
+#reviews+.menu-link{margin-bottom:38px}
+.solo #gallery{margin:0 auto;padding-top:12px;border:none}
+#gallery .team-pics{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;margin:0 auto 40px}
+#gallery .team-pics a{aspect-ratio:3/4;background:#18130e;border:1px solid #ad895a66}
+#gallery .team-pics img{object-position:center 36%}
+#gallery h3{margin:34px auto 14px;color:#edcc92}
+#gallery video+video{margin-top:14px}
+@media(max-width:540px){
+  #reviews .way{flex-direction:column;gap:10px}
+  body.landing-page #reviews .way a:any-link{width:min(100%,275px)}
+  #gallery .team-pics{grid-template-columns:1fr}
+  .solo #gallery{padding-inline:0}
 }
