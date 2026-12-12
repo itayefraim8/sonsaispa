@@ -34,12 +34,12 @@ function applyLang(lang) {
 const LOCAL_STRINGS = {
   he: {
     // hero
-'landing.hero.title': 'עיסויים תאילנדיים מקצועיים באווירה אלגנטית, אינטימית ומרגיעה בלב בטומי',
-'landing.hero.subtitle': 'הזמנה פשוטה ומהירה דרך הווטסאפ או בטלפון — בחר/י טיפול ותן/י לעצמך זמן אמיתי להירגע.',
+'landing.hero.title': 'מסאז׳ תאילנדי בבטומי, בלב העיר',
+'landing.hero.subtitle': 'בואו לבד או בזוג לטיפול אצל מעסות תאילנדיות בספא SONSAI. פתוח בכל יום מ־12:00 עד חצות.',
 
     // treatments
-    'landing.treatments.title': 'בחר/י טיפול מפנק',
-    'landing.treatments.subtitle': 'בחרו מתוך מגוון טיפולים תאילנדיים מקצועיים ותיהנו מחוויית רוגע, איזון והתחדשות בלב בטומי.',
+    'landing.treatments.title': 'טיפולים ומחירים בספא SONSAI',
+    'landing.treatments.subtitle': 'בחרו עיסוי של 30 או 60 דקות ושלחו לנו בוואטסאפ את השעה שנוחה לכם. המחירים מתחילים ב־60 לארי לאדם.',
     'landing.treatment.book': 'להזמנת הטיפול',
 
     // flagship
