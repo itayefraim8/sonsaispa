@@ -165,3 +165,63 @@ body.landing-page #reviews .way a:last-child{
   .solo #gallery{padding-inline:0}
 }
 html[lang="he"] .hero p.promo-text.lg { color: #ebcb90; }
+
+/* SONSAI hours and location */
+footer.lux-footer{
+  background:radial-gradient(ellipse at top,#211b12,#0b0a09 68%);
+  border-color:#81633780;padding:46px 18px 28px
+}
+footer .lux-footer__inner{
+  max-width:1050px;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch
+}
+footer .lux-footer__col{
+  display:flex;flex-direction:column;min-width:0;padding:clamp(20px,3vw,34px);
+  border:1px solid transparent;border-radius:24px;
+  background:linear-gradient(145deg,#211d17,#100f0d 76%) padding-box,
+    linear-gradient(135deg,#74542e,#d4ae6e 25%,#694e2e 58%,#a78247) border-box;
+  box-shadow:0 14px 32px #0005
+}
+footer .lux-footer__title{
+  color:#f3d6a1;justify-content:center;gap:12px;border:0;font-size:23px;font-weight:600;
+  margin:0 0 22px;padding:0
+}
+footer .lux-footer__title svg{width:30px;height:30px;color:#e5b86f}
+footer .spa-day{
+  display:flex;align-items:center;justify-content:space-between;flex:1;gap:8px;
+  min-height:46px;flex-wrap:wrap;border-top:1px solid #b28e542b;
+  padding:9px 12px;margin:0;font-size:16px;color:#eee4d2;line-height:1.4
+}
+footer .spa-day bdi{
+  font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.03em;color:#e7c890
+}
+footer .spa-day[aria-current=date]{
+  background:#cfa76519;color:#ffe1a6;border-radius:10px;border-color:transparent
+}
+footer .spa-day[aria-current=date] span:before{
+  content:"";display:inline-block;width:6px;height:6px;background:#efc06d;
+  box-shadow:0 0 8px #fdb75566;border-radius:50%;vertical-align:middle;margin-inline-end:9px
+}
+footer .lux-footer__map{height:178px;border-radius:14px;border-color:#c9a06080;margin:0}
+footer .spa-address{margin:14px 0;text-align:center;line-height:1.45;color:#c8bdad}
+footer .spa-address strong{font-size:19px;color:#fff1d8;font-weight:600}
+.spa-contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
+.spa-contact a{
+  display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;
+  text-align:center;line-height:1.35;font-size:15px;min-height:46px;border-radius:13px;
+  padding:10px 8px;color:#ecd19d;background:#cba15c0b;border:1px solid #bd96505e;
+  overflow-wrap:anywhere;text-decoration:none
+}
+.spa-contact a:first-child{
+  grid-column:1/-1;color:#231809;background:linear-gradient(110deg,#ceac6a,#fae4b7,#d5b370)
+}
+.spa-contact svg{width:18px;height:18px;flex:none}
+.spa-contact a:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.spa-contact a:hover{filter:brightness(1.15);border-color:#d8ba81}
+footer .lux-footer__bottom{max-width:1050px;margin:26px auto 0;border-color:#98744152}
+@media(max-width:960px){.spa-contact{grid-template-columns:1fr}}
+@media(max-width:800px){
+  footer.lux-footer{padding:26px 12px}
+  footer .lux-footer__inner{grid-template-columns:minmax(0,1fr);max-width:540px;gap:16px}
+  footer .spa-day{padding:9px 5px;font-size:15px}
+  footer .lux-footer__title{font-size:21px}
+}
