@@ -164,3 +164,4 @@ body.landing-page #reviews .way a:last-child{
   #gallery .team-pics{grid-template-columns:1fr}
   .solo #gallery{padding-inline:0}
 }
+html[lang="he"] .hero p.promo-text.lg { color: #ebcb90; }
