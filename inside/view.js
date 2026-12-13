@@ -110,3 +110,5 @@ function styleSpaFooter(){
   wrappers.forEach(p=>p.remove())
 }
 window.addEventListener('DOMContentLoaded',styleSpaFooter,{once:true})
+
+import "/journal/measure.js"
