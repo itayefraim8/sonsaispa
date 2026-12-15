@@ -736,3 +736,4 @@ body.landing-page {
   object-fit: cover;
   border-radius: 32px;
 }
+html[lang="en"] .product-card__content { direction: ltr; }
